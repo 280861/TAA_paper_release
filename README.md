@@ -58,7 +58,14 @@ See `CITATION.cff`. Please cite the article; this repository has its own archive
 
 ## Licence
 
-See `LICENSE`.
+Source code (`code/`, and the scripts of the interactive models in `docs/`) is released
+under the MIT License; see `LICENSE`.
+
+Derived data (`data/`), the fields and imagery embedded in the interactive models, and the
+figures and animations distributed with the article are released under CC BY 4.0;
+see `LICENSE-DATA.md`.
+
+The underlying CT datasets are not included here and are not covered by either licence.
 
 ## Funding
 
