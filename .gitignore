@@ -1,0 +1,25 @@
+# nikdy nekomitovat data pacienta ani vystupy solveru
+*.dcm
+*.nii
+*.nii.gz
+*.stl
+*.vtu
+*.vtp
+*.vtk
+*.foam
+*.msh
+*.cas
+*.cas.h5
+*.dat.h5
+*.rst
+*.cdb
+*.ensight
+processor*/
+postProcessing/
+constant/polyMesh/
+# bezne
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+*.bak

@@ -1,0 +1,72 @@
+# Post-processing and rendering code
+
+Code supporting the article
+
+> **From Rigid-Wall CFD to One-Way Fluid–Structure Interaction in a Hybrid-Revascularised
+> Thoracic Aorta: Wall Shear and Wall Stress Before and After Stent-Graft Repair**
+
+This repository contains the post-processing and rendering pipeline used to derive the wall
+metrics, zonal statistics, axial profiles and figures reported in the article. It does not
+contain patient data, imaging, meshes or solver output.
+
+## What is here
+
+| path | contents |
+|---|---|
+| `code/` | post-processing and rendering scripts |
+| `code/figure_factory/` | figure assembly |
+| `data/` | colour-scale ranges locked across the PRE/POST comparison |
+
+Principal entry points:
+
+- `wss_battery.py` — the sixteen-metric wall-shear battery (TAWSS, OSI, RRT, ECAP, transWSS,
+  WSS angle, CFI, DCI, TSVI, HFR and the POD descriptors)
+- `aorta_stats_EN.py` — zonal statistics, area-weighted, with the dividing plane as an argument
+- `aorta_axial_profile.py`, `make_axial_comparative.py` — axial profiles through the transition
+- `aorta_roi_transition_waveforms.py` — region-of-interest waveforms
+- `render_wall_glossy.py`, `render_axial_local.py` — surface rendering with locked ranges
+- `convert_wss_to_Pa.py` — kinematic to dynamic wall shear
+- `helicity_balance.py` — helicity and LNH
+
+`WSS_metrics_explained.md` defines each metric as implemented.
+
+## What is deliberately not here
+
+- **No patient data.** No imaging, no DICOM, no segmentations, no meshes, no solver fields.
+- **No solver cases.** The OpenFOAM and ANSYS case setups are described in the article's
+  Methods; this repository is the analysis layer above them.
+- **No HPC orchestration.** Site-specific submission and monitoring scripts are not part of
+  the scientific record and are omitted.
+
+## Requirements
+
+Python 3.10 or newer, with `numpy`, `scipy`, `pyvista`, `matplotlib` and `pandas`.
+`paraview_wss_peak_extract.py` runs inside ParaView's Python. Output locations are taken from
+the `TAA_OUT` environment variable where a script writes files.
+
+## Reproducibility note
+
+The scripts read solver output that is not distributed here, so they are published to make the
+analysis auditable rather than to re-run end to end. Each script states the fields it expects.
+Area-weighted medians are used throughout; RRT and ECAP are reported as medians rather than
+means because they are reciprocal quantities whose area-weighted mean diverges where shear
+approaches zero.
+
+## Citation
+
+See `CITATION.cff`. Please cite the article; this repository has its own archived release.
+
+## Licence
+
+See `LICENSE`.
+
+## Funding
+
+Ministry of Health of the Czech Republic (conceptual development of research organisation,
+FNOs/2026); Ministry of Education, Youth and Sports of the Czech Republic, e-INFRA CZ
+(ID:90254); computational resources provided by the IT4Innovations National Supercomputing
+Centre (Karolina), project fta-26-16.
+
+## Contact
+
+Correspondence through the corresponding author of the article.

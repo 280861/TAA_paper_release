@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated article."
+title: "Post-processing and rendering code for CFD and one-way FSI of a hybrid-revascularised thoracic aorta"
+type: software
+license: MIT
+authors:
+  - family-names: "Procházka"
+    given-names: "Václav"
+    affiliation: "University Hospital Ostrava; University of Ostrava, Czechia"
+  - family-names: "Gajdošík"
+    given-names: "Viktor"
+    affiliation: "University Hospital Ostrava; University of Ostrava, Czechia"
+  - family-names: "Li"
+    given-names: "Vanessa"
+    affiliation: "University Hospital Ostrava; University of Ostrava, Czechia"
+  - family-names: "Capulič"
+    given-names: "Ivan"
+    affiliation: "University Hospital Ostrava, Czechia"
+  - family-names: "Jonszta"
+    given-names: "Tomáš"
+    affiliation: "University Hospital Ostrava; University of Ostrava, Czechia"
+  - family-names: "Mitrenga"
+    given-names: "Šimon"
+    affiliation: "University Hospital Ostrava; University of Ostrava, Czechia"
+  - family-names: "Jelínek"
+    given-names: "Petr"
+    affiliation: "University of Ostrava; University Hospital Ostrava, Czechia"
+  - family-names: "Brát"
+    given-names: "Radim"
+    affiliation: "University of Ostrava; University Hospital Ostrava, Czechia"
+  - family-names: "Brzobohatý"
+    given-names: "Tomáš"
+    affiliation: "IT4Innovations, VSB – Technical University of Ostrava, Czechia"
+  - family-names: "Karásek"
+    given-names: "Tomáš"
+    affiliation: "IT4Innovations, VSB – Technical University of Ostrava, Czechia"
+keywords:
+  - thoracic aortic aneurysm
+  - TEVAR
+  - computational fluid dynamics
+  - fluid-structure interaction
+  - wall shear stress
+  - wall stress
