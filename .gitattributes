@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# videa jsou binarni, zadna normalizace konců řádků
+*.mp4 binary

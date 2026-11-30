@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TAA_p017 — supplementary videos</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --fg:#1a1f28; --dim:#5f6873;
+  --line:rgba(0,0,0,.12); --acc:#9c3524; --accsoft:rgba(156,53,36,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#13161a; --panel:#1b1f25; --fg:#e8eaed; --dim:#98a2ad;
+  --line:rgba(255,255,255,.14); --acc:#e4765c; --accsoft:rgba(228,118,92,.12);
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#13161a; --panel:#1b1f25; --fg:#e8eaed; --dim:#98a2ad;
+  --line:rgba(255,255,255,.14); --acc:#e4765c; --accsoft:rgba(228,118,92,.12);
+  color-scheme:dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(32px,6vw,72px)}
+h1{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.18;margin:0 0 .5rem;
+  letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--dim);margin:0 0 1.6rem;max-width:46rem}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acc);font-weight:650;margin:0 0 .7rem}
+.back{display:inline-block;font-size:.85rem;text-decoration:none;color:var(--acc);
+  font-weight:600;margin:0 0 2.2rem}
+.back:hover{text-decoration:underline}
+.note{margin:0 0 2.4rem;padding:18px 20px;border-radius:12px;
+  background:var(--accsoft);border:1px solid var(--line);font-size:.87rem}
+.note b{font-weight:650}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin:0 0 20px;min-width:0}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;margin:0 0 .15rem}
+.hd h2{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+.tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--acc);font-weight:700}
+.meta{font-size:.78rem;color:var(--dim);margin:0 0 .9rem}
+video{width:100%;height:auto;aspect-ratio:1920/902;display:block;
+  border-radius:9px;background:#000;border:1px solid var(--line)}
+.cap{font-size:.86rem;color:var(--dim);margin:.85rem 0 0}
+.dl{font-size:.8rem;margin:.55rem 0 0}
+.dl a{color:var(--acc);text-decoration:none;font-weight:600}
+.dl a:hover{text-decoration:underline}
+footer{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  font-size:.8rem;color:var(--dim)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+  background:var(--accsoft);padding:.1em .35em;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Supplementary material</p>
+  <h1>Supplementary videos V1–V9</h1>
+  <p class="sub">Comparative pre- and post-repair animations over the cardiac cycle for
+  case TAA_p017. Every video shows the pre-repair state on the left and the post-repair
+  state on the right, on a shared colour scale, over one cardiac cycle sampled at 50 phases
+  and played at 16 frames per second.</p>
+  <a class="back" href="../">&larr; Back to the interactive models</a>
+
+  <div class="note">
+    <b>The two states are driven by the same flow.</b> From the supra-aortic branches
+    downward the two models carry the same waveform phase by phase, so what differs
+    between the left and the right panel is geometry alone. Pressure in V5 is
+    <b>demeaned</b>, because the computed pressure is a gauge field referenced to the
+    outlets: differences within a frame are meaningful, the absolute level is not.
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V1</span><h2>Streamlines</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 3.4 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V1_streamlines.mp4"></video>
+    <p class="cap">Streamlines coloured by velocity magnitude on a logarithmic scale.</p>
+    <p class="dl"><a href="Video_V1_streamlines.mp4" download>Download Video_V1_streamlines.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V2</span><h2>Velocity glyphs</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.3 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V2_velocity_glyphs.mp4"></video>
+    <p class="cap">Velocity glyphs through the lumen over the cycle.</p>
+    <p class="dl"><a href="Video_V2_velocity_glyphs.mp4" download>Download Video_V2_velocity_glyphs.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V3</span><h2>Vorticity magnitude</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.5 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V3_vorticity.mp4"></video>
+    <p class="cap">Vorticity magnitude, which after repair intensifies at the arch and in
+    the distal descending and iliac regions.</p>
+    <p class="dl"><a href="Video_V3_vorticity.mp4" download>Download Video_V3_vorticity.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V4</span><h2>Enstrophy</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.5 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V4_enstrophy.mp4"></video>
+    <p class="cap">Enstrophy over the cycle.</p>
+    <p class="dl"><a href="Video_V4_enstrophy.mp4" download>Download Video_V4_enstrophy.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V5</span><h2>Demeaned pressure</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 0.6 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V5_pressure_demeaned.mp4"></video>
+    <p class="cap">Demeaned pressure field over the cycle. The field is demeaned because
+    the computed pressure is a gauge quantity referenced to the outlets.</p>
+    <p class="dl"><a href="Video_V5_pressure_demeaned.mp4" download>Download Video_V5_pressure_demeaned.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V6</span><h2>Wall-shear stasis map</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.2 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V6_WSS_stasis.mp4"></video>
+    <p class="cap">Evolution of the low-shear region over the cycle.</p>
+    <p class="dl"><a href="Video_V6_WSS_stasis.mp4" download>Download Video_V6_WSS_stasis.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V7</span><h2>Cross-flow index</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 3.0 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V7_cross_flow_index.mp4"></video>
+    <p class="cap">Cross-flow index, one of the directional wall-shear descriptors.</p>
+    <p class="dl"><a href="Video_V7_cross_flow_index.mp4" download>Download Video_V7_cross_flow_index.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V8</span><h2>Transverse wall shear</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.5 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V8_transWSS.mp4"></video>
+    <p class="cap">Transverse wall shear (transWSS), which rises thoracically and falls
+    abdominally after repair.</p>
+    <p class="dl"><a href="Video_V8_transWSS.mp4" download>Download Video_V8_transWSS.mp4</a></p>
+  </div>
+
+  <div class="item">
+    <div class="hd"><span class="tag">V9</span><h2>Local normalized helicity</h2></div>
+    <p class="meta">1920 &times; 902 · 16 fps · 1.0 MB</p>
+    <video controls loop muted playsinline preload="metadata"
+      src="Video_V9_LNH_helicity.mp4"></video>
+    <p class="cap">Local normalized helicity over the cycle in both states.</p>
+    <p class="dl"><a href="Video_V9_LNH_helicity.mp4" download>Download Video_V9_LNH_helicity.mp4</a></p>
+  </div>
+
+  <footer>
+    Supplementary material to the article on one-way CFD of a thoracic aortic aneurysm
+    (case TAA_p017). See <code>README.md</code> and <code>CITATION.cff</code> in the
+    repository for how to cite.
+  </footer>
+</div>
+</body>
+</html>
