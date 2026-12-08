@@ -16,6 +16,9 @@ Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribution for both parts should cite the associated article; see `CITATION.cff`.
 
-The underlying CT datasets are **not** included in this repository and are not
-covered by either licence; they contain patient-identifiable imaging and are
-available from the corresponding author on reasonable request.
+All material published here is anonymised and contains no patient identifiers.
+
+The underlying CT studies are **not** included in this repository and are not
+covered by either licence; they are clinical records held in the hospital archive
+and are available, de-identified, from the corresponding author on reasonable
+request.

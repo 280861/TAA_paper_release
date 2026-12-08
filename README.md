@@ -7,7 +7,7 @@ Code supporting the article
 
 This repository contains the post-processing and rendering pipeline used to derive the wall
 metrics, zonal statistics, axial profiles and figures reported in the article. It does not
-contain patient data, imaging, meshes or solver output.
+contain patient data, imaging, meshes or raw solver output.
 
 ## What is here
 
@@ -32,7 +32,8 @@ Principal entry points:
 
 ## What is deliberately not here
 
-- **No patient data.** No imaging, no DICOM, no segmentations, no meshes, no solver fields.
+- **No patient data.** No imaging, no DICOM, no segmentations, no meshes, and no raw solver
+  fields. The interactive models under `docs/` embed reduced, derived fields only.
 - **No solver cases.** The OpenFOAM and ANSYS case setups are described in the article's
   Methods; this repository is the analysis layer above them.
 - **No HPC orchestration.** Site-specific submission and monitoring scripts are not part of
@@ -65,7 +66,10 @@ Derived data (`data/`), the fields and imagery embedded in the interactive model
 figures and animations distributed with the article are released under CC BY 4.0;
 see `LICENSE-DATA.md`.
 
-The underlying CT datasets are not included here and are not covered by either licence.
+All material published here is anonymised and contains no patient identifiers. The
+underlying CT studies are not included here and are not covered by either licence; they
+are clinical records held in the hospital archive and are available, de-identified, from
+the corresponding author on reasonable request.
 
 ## Funding
 
