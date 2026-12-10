@@ -18,11 +18,11 @@ a zapsaným polem `wallShearStress` (vektor) na stěnách `lumen_patch0`, `lumen
 ## Spuštění
 ```bash
 # POST
-python wss_battery.py --case /home/vprochazka/cfd/TAA_case_01 \
+python wss_battery.py --case /path/to/TAA_case_01 \
        --t-start 2.0 --t-end 3.0 --out wss_POST
 
 # PRE (stejné parametry kvůli srovnatelnosti)
-python wss_battery.py --case /home/vprochazka/cfd/TAA_CASE_PRE \
+python wss_battery.py --case /path/to/TAA_CASE_PRE \
        --t-start 2.0 --t-end 3.0 --out wss_PRE
 ```
 
