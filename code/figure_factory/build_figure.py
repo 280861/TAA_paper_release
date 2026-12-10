@@ -85,12 +85,57 @@ def big_label(draw, text, x, y, font):
     draw.text((x,y), text, font=font, fill="white")
 
 
-def footer_box(draw, x0, y0, x1, y1, text, font):
+def _wrap_footer(draw, text, font, maxw):
+    """Zalom paticku na radky, ktere se vejdou do maxw; dva radky vyvaz na stejnou delku."""
+    words = text.split(" ")
+    lines, cur = [], []
+    for w in words:
+        if cur and draw.textlength(" ".join(cur + [w]), font=font) > maxw:
+            lines.append(" ".join(cur)); cur = [w]
+        else:
+            cur.append(w)
+    lines.append(" ".join(cur))
+    if len(lines) == 2:
+        best = None
+        for i in range(1, len(words)):
+            a, b = " ".join(words[:i]), " ".join(words[i:])
+            wa, wb = draw.textlength(a, font=font), draw.textlength(b, font=font)
+            if max(wa, wb) <= maxw and (best is None or abs(wa - wb) < best[0]):
+                best = (abs(wa - wb), a, b)
+        if best:
+            lines = [best[1], best[2]]
+    return lines
+
+
+def footer_height(font, text, box_w, pad=40, line_factor=1.24):
+    """Vyska, kterou ramecek paticky potrebuje po zalomeni do sirky box_w."""
+    from PIL import Image as _I, ImageDraw as _D
+    d = _D.Draw(_I.new("RGB", (10, 10)))
+    lines = _wrap_footer(d, text, font, box_w - 2 * pad)
+    asc, desc = font.getmetrics()
+    lh = int(round(getattr(font, "size", 58) * line_factor))
+    return asc + desc + lh * (len(lines) - 1) + 2 * 32
+
+def footer_box(draw, x0, y0, x1, y1, text, font, pad=40, line_factor=1.24):
+    """Ramecek s patickou. Text se ZALAMUJE - nikdy nepretece sirku obrazku.
+
+    2026-12-03: puvodni verze kreslila jeden nezalomeny radek a centrovala jej,
+    takze 132znakova paticka pri 58 px prerostla ramecek o 362 px a vytekla
+    pres oba okraje platna (Figure 4, POD_scalars, Volumetric). Pismo zmensit
+    nelze - 58 px pri 600 dpi = 7.0 pt, coz je podlaha citelnosti pro tisk.
+    Vraci skutecnou vysku ramecku, aby si volajici mohl pripadne zvysit platno.
+    """
+    lines = _wrap_footer(draw, text, font, (x1 - x0) - 2 * pad)
+    asc, desc = font.getmetrics()
+    lh = int(round(getattr(font, "size", 58) * line_factor))
+    block = asc + desc + lh * (len(lines) - 1)
+    y1 = max(y1, y0 + block + 2 * 32)
     draw.rounded_rectangle([x0, y0, x1, y1], radius=12, fill="white", outline="#D6D6D6", width=2)
-    bbox = draw.textbbox((0,0), text, font=font)
-    tx = x0 + (x1-x0-(bbox[2]-bbox[0]))//2
-    ty = y0 + (y1-y0-(bbox[3]-bbox[1]))//2 - 2
-    draw.text((tx, ty), text, font=font, fill="#202020")
+    cx = (x0 + x1) // 2
+    top = (y0 + y1) // 2 - block // 2
+    for i, ln in enumerate(lines):
+        draw.text((cx, top + asc + i * lh), ln, font=font, fill="#202020", anchor="ms")
+    return y1 - y0
 
 
 def build(cfg_path):
@@ -102,6 +147,13 @@ def build(cfg_path):
     s = cfg["settings"]
     panels = cfg["panels"]
     W,H = fig["canvas_px"]
+    # 2026-12-03: platno se zvysi, pokud zalomena paticka potrebuje vic nez footer_h
+    if fig.get("footer"):
+        _fx0 = s.get("footer_x0", s.get("outer_border", 18) + 35)
+        _need = footer_height(get_font(s.get("footer_size", 42), False),
+                              fig["footer"], W - 2 * _fx0)
+        if _need > s.get("footer_h", 70):
+            H += _need - s.get("footer_h", 70)
     canvas = Image.new("RGBA", (W,H), "white")
     draw = ImageDraw.Draw(canvas)
 
