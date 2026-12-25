@@ -2,8 +2,8 @@
 
 Code supporting the article
 
-> **From Rigid-Wall CFD to One-Way Fluid–Structure Interaction in a Hybrid-Revascularised
-> Thoracic Aorta: Wall Shear and Wall Stress Before and After Stent-Graft Repair**
+> **From Rigid-Wall CFD to Structural Modeling of a Hybrid-Revascularized Thoracic Aorta:
+> Peri-Repair Wall Shear and Post-Repair Wall Stress**
 
 This repository contains the post-processing and rendering pipeline used to derive the wall
 metrics, zonal statistics, axial profiles and figures reported in the article. It does not
@@ -16,6 +16,7 @@ contain patient data, imaging, meshes or raw solver output.
 | `code/` | post-processing and rendering scripts |
 | `code/figure_factory/` | figure assembly |
 | `data/` | colour-scale ranges locked across the PRE/POST comparison |
+| `docs/` | interactive OpenFOAM and ANSYS models and supplementary videos V1–V9 (GitHub Pages) |
 
 Principal entry points:
 
