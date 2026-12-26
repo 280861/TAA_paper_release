@@ -57,37 +57,42 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
 <div class="wrap">
   <p class="eyebrow">Supplementary material</p>
   <h1>Interactive CFD models of a thoracic aortic aneurysm</h1>
-  <p class="sub">Browser-based, patient-specific one-way CFD models of case TAA_p017,
-  solved independently in two solvers on the same mesh and the same inlet waveform.
+  <p class="sub">Browser-based, patient-specific rigid-wall CFD models of case TAA_p017,
+  solved independently in two solvers on the same geometry and inlet waveform, with
+  solver-specific meshes; both add wall stress from one-way transfer of their pressure to the same structural model.
   Each model opens in the browser — no plug-in, no installation, nothing sent to a server.
   Drag to rotate, scroll to zoom, switch channels in the left panel.</p>
 
   <div class="grid">
     <div class="card">
       <h2>OpenFOAM model</h2>
-      <p class="solver">solids4foam · pimpleFluid · one-way</p>
+      <p class="solver">pimpleFluid · MAPDL · one-way</p>
       <p>Wall shear and derived risk metrics from the OpenFOAM run, 50 phases of the
-      3rd cardiac cycle, with the measured 4D-CTA wall envelope overlaid.</p>
+      3rd cardiac cycle, with the measured 4D-CTA wall envelope overlaid. Wall pressure,
+      wall stress and lumen motion come from the 5th cycle, its pressure loaded on the same
+      structural model as in the ANSYS model.</p>
       <dl>
-        <dt>Phases</dt><dd>50 (t = 2.02–3.00 s)</dd>
+        <dt>Phases</dt><dd>50 (WSS t = 2.02–3.00 s; stress t = 4.02–5.00 s)</dd>
         <dt>Rheology</dt><dd>Bird–Carreau, non-Newtonian</dd>
         <dt>Outlets</dt><dd>RCR Windkessel ×11</dd>
-        <dt>Size</dt><dd>34 MB</dd>
+        <dt>Size</dt><dd>47 MB</dd>
       </dl>
       <a class="btn" href="openfoam.html">Open the OpenFOAM model</a>
     </div>
 
     <div class="card">
       <h2>ANSYS Fluent model</h2>
-      <p class="solver">Fluent + System Coupling · MAPDL · one-way</p>
-      <p>The same geometry and boundary conditions solved in ANSYS Fluent, with von Mises
-      wall stress from the MAPDL solid. The 16 shared channels use identical colour ranges,
-      so the two models can be compared by eye.</p>
+      <p class="solver">Fluent · MAPDL · one-way pressure transfer</p>
+      <p>The same geometry and boundary conditions solved in ANSYS Fluent. Wall stress and
+      lumen motion come from a quasi-static MAPDL model loaded by the pressure of the same
+      Fluent cycle, so all channels are phase-matched; extra maps show the cycle-maximum
+      von Mises stress, its phase, its cyclic range and the evaluation regions. Channels shared
+      with the OpenFOAM model use identical colour ranges.</p>
       <dl>
         <dt>Phases</dt><dd>50 (t = 4.02–5.00 s)</dd>
         <dt>Rheology</dt><dd>Bird–Carreau via Carreau UDF</dd>
         <dt>Outlets</dt><dd>RCR Windkessel ×11</dd>
-        <dt>Size</dt><dd>40 MB</dd>
+        <dt>Size</dt><dd>47 MB</dd>
       </dl>
       <a class="btn" href="ansys.html">Open the ANSYS model</a>
     </div>
@@ -109,15 +114,15 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
   </div>
 
   <div class="note">
-    <b>Before you open one.</b> Each model is a single self-contained HTML file of 34–40 MB
+    <b>Before you open one.</b> Each model is a single self-contained HTML file of about 47 MB
     and renders with WebGL, so give it a few seconds to load and use a desktop browser where
     you can. The <b>4D-CTA envelope</b> shown around the lumen is <i>measured</i> wall motion
     from gated CT — it is not the output of either solver, and it is displayed deliberately to
-    show how much the real wall moves while both one-way models hold it rigid.
+    show how much the real wall moves while both flow simulations hold it rigid.
   </div>
 
   <footer>
-    Supplementary material to the article on one-way CFD of a thoracic aortic aneurysm
+    Supplementary material to the article on rigid-wall CFD and structural modeling of a thoracic aortic aneurysm
     (case TAA_p017). Code and post-processing scripts are in this repository; see
     <code>README.md</code> and <code>CITATION.cff</code> for how to cite.
   </footer>
