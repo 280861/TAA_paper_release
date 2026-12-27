@@ -2,8 +2,8 @@
 
 Code supporting the article
 
-> **From Rigid-Wall CFD to Structural Modeling of a Hybrid-Revascularized Thoracic Aorta:
-> Peri-Repair Wall Shear and Post-Repair Wall Stress**
+> **Rigid-Wall CFD and One-Way Pressure-Driven Structural Modeling of a Hybrid-Revascularized
+> Thoracic Aorta: Peri-Repair Wall Shear and Post-Repair Wall Stress**
 
 This repository contains the post-processing and rendering pipeline used to derive the wall
 metrics, zonal statistics, axial profiles and figures reported in the article. It does not
