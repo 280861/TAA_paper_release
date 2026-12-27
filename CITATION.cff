@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated article."
-title: "Post-processing and rendering code for rigid-wall CFD and structural modeling of a hybrid-revascularized thoracic aorta"
+title: "Post-processing and rendering code for rigid-wall CFD and one-way pressure-driven structural modeling of a hybrid-revascularized thoracic aorta"
 type: software
 license: MIT
 authors:
